@@ -485,7 +485,7 @@ Example:
 """
 function getRoles(context::Union{Context, Nothing}, obj, role::Type, teamType::Type)
 	roles = []
-	if !(obj in keys(roleManager.roleDB))
+	if !(obj in keys(roleManager.roleDB)) || !(context in keys(roleManager.roleDB[obj]))
 		return []
 	end
 	for team in keys(roleManager.roleDB[obj][context])
@@ -576,7 +576,7 @@ Example:
     getRoles(MyContext, obj)
 """
 function getRoles(context::Union{Context, Nothing}, obj)
-	if haskey(roleManager.roleDB, obj)
+	if haskey(roleManager.roleDB, obj) && haskey(roleManager.roleDB[obj], context)
 		return roleManager.roleDB[obj][context]
 	end
 	return nothing
